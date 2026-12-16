@@ -13,12 +13,14 @@ import { InputPanel } from './InputPanel'
 import { ResultsPanel } from './ResultsPanel'
 import { ScenarioPanel } from './ScenarioPanel'
 
+// Startwaarden: een gangbare werknemer die op 62 wil stoppen (besluit Hendrik 16 december 2026).
+// Gelijk aan de startwaarden van de planner op akkordvermogen.nl, zodat beide sites hetzelfde laten zien.
 const DEFAULT_INPUTS: PensionInputs = {
   currentAge: 40,
-  retirementAge: 67,
+  retirementAge: 62,
   lifeExpectancy: 90,
   currentCapital: 100000,
-  monthlyContribution: 0,
+  monthlyContribution: 500,
   contributionFrequency: 'maandelijks',
   // Uit het profiel dat hieronder als riskProfile staat, niet als losse getallen:
   // die liepen anders uit de pas zodra de profielen in de fiscale bron veranderen.
@@ -37,8 +39,9 @@ const DEFAULT_INPUTS: PensionInputs = {
   vermogensbelastingHandmatig: false,
   currentIncome: 80000,
   currentIncomeType: 'bruto',
-  desiredRetirementIncome: 5000,
-  desiredRetirementIncomeType: 'bruto',
+  desiredRetirementIncome: 3500,
+  // Netto als standaard: mensen weten wat ze netto uitgeven (besluit Hendrik 16 december 2026).
+  desiredRetirementIncomeType: 'netto',
   woonsituatie: 'alleenstaand',
   aowMaandBedragNetto: AOW_NETTO.alleenstaand,  // uit de fiscale config
   aowStartAge: 67,
@@ -56,7 +59,7 @@ const DEFAULT_INPUTS: PensionInputs = {
     employerPensionStartAge: 67,
     employerPensionIndexatie: 'meestijgend',
   },
-  employerPension: 0,
+  employerPension: 1500,
   employerPensionStartAge: 67,
   // Werkgeverspensioen standaard meestijgend: dat was het gedrag vóór deze keuze
   // bestond, en of een regeling indexeert verschilt per fonds. Een lijfrente is
