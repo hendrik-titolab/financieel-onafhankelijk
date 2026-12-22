@@ -4,7 +4,7 @@ beschrijving: "De Belastingdienst rekent met een vast rendement dat je misschien
 samenvatting: "Over je spaargeld en beleggingen betaal je belasting in box 3. De Belastingdienst gaat daarbij uit van een vast rendement: in 2026 is dat 1,28% over bank- en spaartegoeden en 6,00% over beleggingen en overige bezittingen. Daar betaal je 36% belasting over, en over de eerste € 59.357 per persoon betaal je niets. Was je werkelijke rendement lager, dan mag je dat aantonen en wordt de belasting geheven op het werkelijke bedrag aan rendement. Bij dat werkelijke rendement vervalt wel de vrijstelling. Doordat de vrijstelling wegvalt, levert de berekening over het werkelijk rendement voor spaarders zelden een lagere belasting op."
 pillar: "wat-is-financiele-onafhankelijkheid"
 volgorde: 7
-bijgewerkt: "2026-09-09"
+bijgewerkt: "2026-12-22"
 tool:
   label: "Bereken je box 3-belasting"
   href: "/tools/box3/"
@@ -30,12 +30,12 @@ bronnen:
     url: "https://zoek.officielebekendmakingen.nl/stcrt-2026-3708.html"
   - titel: "Rijksoverheid: box 3, rechtsherstel en tegenbewijsregeling"
     url: "https://www.rijksoverheid.nl/onderwerpen/inkomstenbelasting/box-3"
-  - titel: "Eerste Kamer: wetsvoorstel 36748, Wet werkelijk rendement box 3"
+  - titel: "Eerste Kamer: Wet werkelijk rendement box 3 (36.748)"
     url: "https://www.eerstekamer.nl/wetsvoorstel/36748_wet_werkelijk_rendement_box"
-  - titel: "Het Financieele Dagblad, 1 september 2026: Coalitie stelt besluit box 3 uit, en dat kan miljarden kosten"
-    url: "https://fd.nl/politiek/1610811/prinsjesdagstukken-gelekt-minder-bezuinigingen-onduidelijkheid-box-3"
-  - titel: "NOS: onduidelijkheid over box 3 blijft, coalitie wil wetsvoorstel vooruitschuiven"
-    url: "https://nos.nl/artikel/2629305-onduidelijkheid-over-box-3-blijft-coalitie-wil-wetsvoorstel-vooruitschuiven"
+  - titel: "Eerste Kamer: Novelle uitbreiding vermogenswinstbelasting box 3 (37.053)"
+    url: "https://www.eerstekamer.nl/wetsvoorstel/37053_novelle_uitbreiding"
+  - titel: "Rijksoverheid: nieuw stelsel voor belasting in box 3"
+    url: "https://www.rijksoverheid.nl/themas/werk/inkomstenbelasting/plannen-werkelijk-rendement-box-3"
 ---
 
 De Belastingdienst weet niet wat jouw beleggingen hebben opgeleverd. Bij de aangifte hoef je het ook niet op te geven. Toch staat er elk jaar een bedrag op je aanslag voor de belasting over je spaargeld en beleggingen, box 3 in belastingtaal.
@@ -106,12 +106,10 @@ Voor de belastingjaren 2017 tot en met 2024 gaat dat via een apart formulier, de
 
 Je kunt met de [box 3-rekentool](/tools/box3/) allebei de berekeningen naast elkaar zetten en zien welke voor jou lager uitvalt, voordat je aan het invulwerk begint.
 
-## Verandert het stelsel in 2028?
+## Wanneer verandert het box 3-stelsel?
 
-Het kabinet wilde vanaf 1 januari 2028 heffen over het rendement dat je werkelijk hebt gemaakt, in plaats van over een verondersteld rendement. Zo ver is het niet gekomen. De Tweede Kamer nam het wetsvoorstel op 12 februari 2026 aan, maar in de Eerste Kamer is de stemming uitgesteld.
+Het kabinet wil vanaf 1 januari 2029 belasting heffen over je werkelijke rendement in plaats van over een verondersteld rendement. In de Eerste Kamer zijn op 15 december 2026 zowel de Wet werkelijk rendement box 3 als de wijziging daarop (de novelle) aangenomen. Beide wetten zijn op 21 december in het Staatsblad gepubliceerd. De ingangsdatum van het nieuwe stelsel wordt nog bij koninklijk besluit vastgesteld.
 
-In de onderhandelingen rondom Prinsjesdag 2026 is besloten het voorstel voorlopig te laten liggen. Het blijft in de Eerste Kamer, maar wordt niet behandeld, en de coalitie legt de vraag hoe box 3 er dan wél uit moet zien voor aan werkgevers en vakbonden. Vooral de VVD wil een heffing waarbij je pas betaalt als je je winst hebt verzilverd, dus niet over een waardestijging die alleen op papier bestaat. Elk jaar dat het uitstel duurt kost de schatkist bijna € 2,5 miljard, en dat begint te tellen vanaf 2028. Pas als een nieuwe wet in het Staatsblad wordt gepubliceerd, kan de invoeringsdatum bij koninklijk besluit worden vastgesteld.
+Wat verandert er voor jou? In het nieuwe stelsel betaal je belasting over ontvangen rente en dividend. Bij aandelen en veel andere beleggingen telt een waardestijging pas mee als je de winst realiseert, bijvoorbeeld bij verkoop. Dat verschilt van de huidige tegenbewijsregeling, waarbij ook koerswinst die je nog niet hebt verzilverd meetelt. Voor sommige bezittingen geldt in het nieuwe stelsel nog een vermogensaanwasbelasting.
 
-Tot die tijd blijft het huidige stelsel gelden, met de tegenbewijsregeling ernaast. Dat is de merkwaardige situatie waar we nu in zitten: een heffing die de rechter afkeurde, aangevuld met een tijdelijke oplossing, in afwachting van een opvolger die er nog niet is.
-
-Levert dat nieuwe stelsel dan lagere belastingen op voor mensen met vermogen? Dat hangt af van welk stelsel het wordt. Belasting over je werkelijke rendement is in de basis eerlijker, niet lager: in een goed beursjaar betaal je er meer mee dan nu over het veronderstelde rendement. Wordt het een heffing die pas aangrijpt als je verkoopt, dan verschuift vooral het moment waarop je betaalt.
+Tot de invoering van het nieuwe stelsel blijft de huidige systematiek gelden, inclusief de mogelijkheid om een lager werkelijk rendement aan te tonen. De percentages en vrijstellingen kunnen in de tussentijd wel veranderen.
