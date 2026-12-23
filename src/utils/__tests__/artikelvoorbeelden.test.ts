@@ -28,9 +28,10 @@ describe('welke-aannames-gebruikt-de-fo-planner.md: het pensioenvoorbeeld (deel 
   const netto = persoonNettoInkomen(persoon, 'alleenstaand', true).employerPension
   const alleenEersteSchijf = 2_500 * (1 - BOX1_POST_AOW.schijf1Tarief - ZVW.lageBijdrage)
 
+  // Rekenjaar 2027, bron rekenkern v2027.01.1; 2500 × (1 − 0,1794 − 0,0502) = 1926.
   it('de rekenkern geeft de bedragen uit het artikel', () => {
-    expect(netto).toBeCloseTo(1_639.20, 2)
-    expect(alleenEersteSchijf).toBeCloseTo(1_932.50, 2)
+    expect(netto).toBeCloseTo(1_629.29, 2)
+    expect(alleenEersteSchijf).toBeCloseTo(1_926.00, 2)
     expect(alleenEersteSchijf - netto).toBeGreaterThan(290)
     expect(alleenEersteSchijf - netto).toBeLessThan(300)
   })

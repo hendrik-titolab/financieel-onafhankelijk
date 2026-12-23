@@ -3,13 +3,15 @@ import BaseLayout from '../layouts/BaseLayout.astro'
 import { BrutoNettoCalculator } from '../components/BrutoNetto'
 import { articleSchema, faqSchema, breadcrumbSchema, rekentoolSchema } from '../lib/seo'
 
-const title = 'Bruto-netto berekenen 2026 | Ben ik financieel onafhankelijk?'
+import { PARAMETER_JAAR } from 'rekenkern/config/modelVersie'
+
+const title = `Bruto-netto berekenen ${PARAMETER_JAAR} | Ben ik financieel onafhankelijk?`
 const description =
-  'Bereken gratis je netto salaris uit je bruto loon (of andersom) voor 2026. Inclusief alle belastingschijven, de algemene heffingskorting en de arbeidskorting.'
+  `Bereken gratis je netto salaris uit je bruto loon (of andersom) voor ${PARAMETER_JAAR}. Inclusief alle belastingschijven, de algemene heffingskorting en de arbeidskorting.`
 
 const faq = [
   {
-    vraag: 'Hoe bereken je bruto naar netto in 2026?',
+    vraag: `Hoe bereken je bruto naar netto in ${PARAMETER_JAAR}?`,
     antwoord:
       'Van je bruto jaarsalaris wordt de inkomstenbelasting (box 1) per schijf berekend. Daar gaan de algemene heffingskorting en de arbeidskorting vanaf. Wat overblijft aan belasting trek je van je bruto loon af; dat is je netto loon.',
   },
@@ -22,7 +24,7 @@ const faq = [
 
 const schemas = [
   rekentoolSchema('/bruto-netto/'),
-  articleSchema({ title, description, path: '/bruto-netto/', dateModified: '2026-06-01' }),
+  articleSchema({ title, description, path: '/bruto-netto/', dateModified: '2026-12-23' }),
   faqSchema(faq),
   breadcrumbSchema([
     { name: 'Home', path: '/' },

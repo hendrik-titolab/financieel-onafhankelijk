@@ -3,12 +3,12 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import { Box3Tool } from '../../components/Box3'
 import ToolVragen from '../../components/ToolVragen.astro'
 import { articleSchema, faqSchema, breadcrumbSchema, rekentoolSchema } from '../../lib/seo'
-import { BOX3_JAREN } from 'rekenkern/config/fiscaleParameters'
+import { BOX3_JAREN, BOX3_JAREN_IN_TOOL } from 'rekenkern/config/fiscaleParameters'
 import { PARAMETER_JAAR } from 'rekenkern/config/modelVersie'
 
-const title = 'Box 3 berekenen 2026 | Hoeveel belasting betaal je over je vermogen?'
+const title = `Box 3 berekenen ${PARAMETER_JAAR} | Hoeveel belasting betaal je over je vermogen?`
 const description =
-  'Bereken gratis je box 3-belasting voor 2025 of 2026. Forfait én tegenbewijs naast elkaar: zie of je werkelijke rendement gunstiger uitpakt dan de forfaitaire berekening.'
+  `Bereken gratis je box 3-belasting voor ${Math.min(...BOX3_JAREN_IN_TOOL)} tot en met ${Math.max(...BOX3_JAREN_IN_TOOL)}. Forfait én tegenbewijs naast elkaar: zie of je werkelijke rendement gunstiger uitpakt dan de forfaitaire berekening.`
 
 const b = BOX3_JAREN[PARAMETER_JAAR as keyof typeof BOX3_JAREN]
 
@@ -42,7 +42,7 @@ const faq = [
 
 const schemas = [
   rekentoolSchema('/tools/box3/'),
-  articleSchema({ title, description, path: '/tools/box3/', dateModified: '2026-09-08' }),
+  articleSchema({ title, description, path: '/tools/box3/', dateModified: '2026-12-23' }),
   faqSchema(faq),
   breadcrumbSchema([
     { name: 'Home', path: '/' },

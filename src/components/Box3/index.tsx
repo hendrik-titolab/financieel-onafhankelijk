@@ -446,7 +446,7 @@ export function Box3Tool() {
           <p className="text-xs text-body pt-2 leading-relaxed">
             Voorlopig betekent dat het percentage nog niet definitief is vastgesteld en achteraf kan
             wijzigen. Voor 2025 gebeurde die vaststelling op 12 februari 2026, ruim een jaar na de
-            peildatum. De cijfers voor 2026 volgen naar verwachting begin 2027.
+            peildatum. De definitieve forfaits voor banktegoeden en schulden volgen doorgaans aan het begin van het volgende jaar.
           </p>
           <p className="text-xs text-body leading-relaxed">{modelStempel()}</p>
         </div>

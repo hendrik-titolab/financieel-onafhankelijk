@@ -4,7 +4,7 @@ beschrijving: "De FO-planner rekent met een reëel rendement, een fasegevoelige 
 samenvatting: "De planner geeft geen vast antwoord maar een slagingskans, berekend over 2.000 simulaties met wisselend rendement. Alle bedragen staan in koopkracht van vandaag: het nominale rendement wordt eerst gecorrigeerd voor inflatie. Belasting wordt berekend over je AOW en pensioen samen, met de tarieven, heffingskortingen en de bijdrage Zorgverzekeringswet die bij je leeftijd en woonsituatie horen. Elke aanname is aan te passen; niets ligt vast."
 pillar: "wat-is-financiele-onafhankelijkheid"
 volgorde: 6
-bijgewerkt: "2026-09-28"
+bijgewerkt: "2026-12-23"
 tool:
   label: "Bekijk je eigen uitkomst in de planner"
   href: "/ben-ik-financieel-onafhankelijk"
@@ -16,7 +16,7 @@ faq:
   - vraag: "Kan ik testen wat er gebeurt als de AOW lager uitvalt of het rendement tegenvalt?"
     antwoord: "Ja, met de scenario's rechts boven de uitkomst. Je kunt de AOW halveren of weglaten, het rendement 2 procentpunt lager of hoger zetten, de inflatie 1 procentpunt lager of hoger, vijf jaar langer plannen en de indexatie van je pensioen uitzetten. Scenario's zijn te combineren. De planner zet de uitkomst met en zonder scenario naast elkaar."
   - vraag: "Rekent de planner ook met box 3 (vermogensbelasting)?"
-    antwoord: "Ja, standaard. De planner berekent de heffing elk jaar opnieuw over het vermogen van dat jaar, met het tarief, het forfait voor beleggingen en het heffingsvrije vermogen van 2026, en haalt dat bedrag van je saldo af. Wil je liever zelf een vast percentage invullen, dan kan dat via de keuze bij vermogensbelasting. Twee vereenvoudigingen: je hele vermogen telt als beleggingen (wie vooral spaart betaalt minder), en schulden tellen niet mee."
+    antwoord: "Ja, standaard. De planner berekent de heffing elk jaar opnieuw over het vermogen van dat jaar, met het tarief, het forfait voor beleggingen en het heffingsvrije vermogen van 2027, en haalt dat bedrag van je saldo af. Wil je liever zelf een vast percentage invullen, dan kan dat via de keuze bij vermogensbelasting. Twee vereenvoudigingen: je hele vermogen telt als beleggingen (wie vooral spaart betaalt minder), en schulden tellen niet mee."
   - vraag: "Klopt de uitkomst ook als mijn geld in een lijfrente of op een bankspaarrekening staat?"
     antwoord: "Deels automatisch. Je eigen vermogen blijft de planner behandelen als vrij belegd vermogen in box 3, vul daar dus alleen dat deel in. Voor een lijfrente-, bankspaar- of pensioenbeleggingsuitkering is er een apart veld: die uitkering is belast in box 1 en kan niet vrij worden opgenomen. Vul daar de verwáchte bruto-uitkering in, niet het opgebouwde bedrag. Die vind je op de prognose van je aanbieder."
 bronnen:
@@ -85,11 +85,11 @@ Je komt namelijk in de tweede schijf terecht, en tegelijk lopen de algemene
 heffingskorting en de ouderenkorting terug naarmate je inkomen stijgt. Over een deel
 van je inkomen kan het effectieve tarief daardoor boven de 55% uitkomen.
 
-Een voorbeeld met de cijfers van 2026. Je bent alleenstaand, hebt een volledige AOW en
+Een voorbeeld met de cijfers van 2027. Je bent alleenstaand, hebt een volledige AOW en
 daarnaast € 2.500 bruto pensioen per maand. Het vakantiegeld over de AOW telt mee, zoals
-de planner standaard rekent. Van dat pensioen houd je ongeveer € 1.639 netto per maand
+de planner standaard rekent. Van dat pensioen houd je ongeveer € 1.629 netto per maand
 over. Zou je alleen naar het tarief van de eerste schijf en de bijdrage
-Zorgverzekeringswet kijken, dan zou je op ongeveer € 1.933 uitkomen. Dat verschil van
+Zorgverzekeringswet kijken, dan zou je op ongeveer € 1.926 uitkomen. Dat verschil van
 bijna € 300 per maand is wat de afbouw van de kortingen en de tweede schijf samen doen.
 
 Of je alleenstaand bent of samenwoont maakt hierbij uit, en niet alleen voor de hoogte
@@ -97,7 +97,7 @@ van je AOW. Alleenstaanden hebben ook recht op de alleenstaandeouderenkorting. D
 vraagt de planner naar je woonsituatie.
 
 De exacte schijfgrenzen, tarieven en kortingen wijzigen elk jaar. De planner gebruikt de
-cijfers van het lopende belastingjaar; kijk voor de actuele bedragen op
+beschikbare cijfers voor 2027; kijk voor de actuele bedragen op
 belastingdienst.nl.
 
 ## Wat doet de planner met AOW, een erfenis of een verbouwing?

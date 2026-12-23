@@ -3,6 +3,7 @@ import { Image } from 'astro:assets'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { faqSchema } from '../lib/seo'
 import hoofdtoolPreview from '../assets/hoofdtool-preview.webp'
+import { PARAMETER_JAAR } from 'rekenkern/config/modelVersie'
 
 const title = 'Ben ik financieel onafhankelijk? | Uitleg & gratis rekentools'
 const description =
@@ -21,7 +22,7 @@ const tools = [
     href: '/bruto-netto',
     naam: 'Bruto-netto berekenen',
     tekst:
-      'Zie wat je van je bruto salaris netto overhoudt (of andersom), inclusief belastingschijven en heffingskortingen voor 2026.',
+      `Zie wat je van je bruto salaris netto overhoudt (of andersom), inclusief belastingschijven en heffingskortingen voor ${PARAMETER_JAAR}.`,
     label: 'Salaris',
   },
   {
