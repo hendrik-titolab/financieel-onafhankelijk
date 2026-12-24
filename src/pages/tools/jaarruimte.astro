@@ -1,12 +1,14 @@
 ---
+import { getAvailableYears } from 'rekenkern/utils/jaarruimte'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import { JaarruimteTab } from '../../components/Jaarruimte'
 import ToolVragen from '../../components/ToolVragen.astro'
 import { articleSchema, faqSchema, breadcrumbSchema, rekentoolSchema } from '../../lib/seo'
 
-const title = 'Jaarruimte berekenen 2026 | Ben ik financieel onafhankelijk?'
+const laatsteJaar = Math.max(...getAvailableYears())
+const title = `Jaarruimte berekenen ${laatsteJaar} | Ben ik financieel onafhankelijk?`
 const description =
-  'Bereken gratis je jaarruimte voor 2026: hoeveel je fiscaal aftrekbaar mag inleggen in een lijfrente om een pensioentekort aan te vullen. Inclusief reserveringsruimte.'
+  `Bereken je jaarruimte en reserveringsruimte tot en met ${laatsteJaar}. Bekijk hoeveel je fiscaal aftrekbaar kunt inleggen voor je pensioen.`
 
 const faq = [
   {
@@ -23,7 +25,7 @@ const faq = [
 
 const schemas = [
   rekentoolSchema('/tools/jaarruimte/'),
-  articleSchema({ title, description, path: '/tools/jaarruimte/', dateModified: '2026-06-01' }),
+  articleSchema({ title, description, path: '/tools/jaarruimte/', dateModified: '2026-12-24' }),
   faqSchema(faq),
   breadcrumbSchema([
     { name: 'Home', path: '/' },
@@ -35,10 +37,10 @@ const schemas = [
 <BaseLayout title={title} description={description} jsonLd={schemas}>
   <main class="flex-1 p-4 md:p-6">
     <div class="max-w-2xl mx-auto">
-      <h1 class="font-serif text-2xl text-ink mb-1">Jaarruimte berekenen 2026</h1>
+      <h1 class="font-serif text-2xl text-ink mb-1">Jaarruimte berekenen {laatsteJaar}</h1>
       <p class="text-sm text-body mb-5">
         Bereken hoeveel je in het gekozen belastingjaar fiscaal aftrekbaar mag inleggen in een lijfrente om een
-        pensioentekort aan te vullen. Vul je inkomen en pensioenopbouw in. De cijfers voor 2027 zijn nog niet volledig gecontroleerd; voorlopig kun je rekenen tot en met 2026.
+        pensioentekort aan te vullen. Vul je inkomen en pensioenopbouw in. Je kunt rekenen tot en met {laatsteJaar}.
       </p>
       <JaarruimteTab client:only="react" />
       <ToolVragen
