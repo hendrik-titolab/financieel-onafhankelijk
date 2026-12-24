@@ -4,7 +4,7 @@ beschrijving: "De FO-planner rekent met een reëel rendement, een fasegevoelige 
 samenvatting: "De planner geeft geen vast antwoord maar een slagingskans, berekend over 2.000 simulaties met wisselend rendement. Alle bedragen staan in koopkracht van vandaag: het nominale rendement wordt eerst gecorrigeerd voor inflatie. Belasting wordt berekend over je AOW en pensioen samen, met de tarieven, heffingskortingen en de bijdrage Zorgverzekeringswet die bij je leeftijd en woonsituatie horen. Elke aanname is aan te passen; niets ligt vast."
 pillar: "wat-is-financiele-onafhankelijkheid"
 volgorde: 6
-bijgewerkt: "2026-12-23"
+bijgewerkt: "2026-12-24"
 tool:
   label: "Bekijk je eigen uitkomst in de planner"
   href: "/ben-ik-financieel-onafhankelijk"
@@ -20,6 +20,10 @@ faq:
   - vraag: "Klopt de uitkomst ook als mijn geld in een lijfrente of op een bankspaarrekening staat?"
     antwoord: "Deels automatisch. Je eigen vermogen blijft de planner behandelen als vrij belegd vermogen in box 3, vul daar dus alleen dat deel in. Voor een lijfrente-, bankspaar- of pensioenbeleggingsuitkering is er een apart veld: die uitkering is belast in box 1 en kan niet vrij worden opgenomen. Vul daar de verwáchte bruto-uitkering in, niet het opgebouwde bedrag. Die vind je op de prognose van je aanbieder."
 bronnen:
+  - titel: "Belastingdienst, tarieven en heffingskortingen 2027"
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen"
+  - titel: "Belastingdienst, heffingsvrij vermogen"
+    url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/heffingsvrij-vermogen"
   - titel: "Belastingdienst: tarieven box 1"
     url: "https://www.belastingdienst.nl/wps/wcm/connect/nl/werk-en-inkomen/content/hoeveel-inkomstenbelasting-betalen"
   - titel: "Monte Carlo-methode (Wikipedia)"
@@ -81,7 +85,7 @@ hem twee keer half mee en komt er te veel netto uit.
 Dat heeft een gevolg dat de meeste mensen verrast. Na je AOW-leeftijd is het tarief in
 de eerste schijf lager, omdat je geen AOW-premie meer betaalt. Maar over een pensioen
 bóvenop je AOW betaal je in de praktijk vaak méér dan dat lage tarief doet vermoeden.
-Je komt namelijk in de tweede schijf terecht, en tegelijk lopen de algemene
+Een deel van je inkomen kan in de tweede schijf vallen. Die loopt in 2027 tot en met € 80.819 aan belastbaar inkomen in box 1. Tegelijk lopen de algemene
 heffingskorting en de ouderenkorting terug naarmate je inkomen stijgt. Over een deel
 van je inkomen kan het effectieve tarief daardoor boven de 55% uitkomen.
 
@@ -240,6 +244,8 @@ rendement van de portefeuille zelf, vóór kosten en vóór belasting. Wat daarv
 apart in bij kosten van beleggen en bij vermogensbelasting. Laat je de kosten op 0 staan, dan
 rekent de planner alsof beleggen gratis is.
 De uitkomst valt dan gunstiger uit dan in werkelijkheid.
+
+In 2027 is het heffingsvrije vermogen in box 3 € 60.280 per persoon. Voor fiscale partners die het hele jaar samen aangifte doen is dat € 120.560 samen. Deze vrijstelling geldt bij de berekening met forfaitaire rendementen.
 
 De vermogensbelasting in box 3 rekent de planner standaard elk jaar opnieuw uit over het
 vermogen van dat jaar, en trekt het bedrag van je saldo af. Daarbij telt je hele vermogen als
