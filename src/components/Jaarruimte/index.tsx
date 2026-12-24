@@ -3,7 +3,7 @@ import { useState, useEffect } from 'react'
 import { Trash2, Plus, ChevronDown, ChevronUp, Info, AlertTriangle } from 'lucide-react'
 import type { JaarruimteInputs, JaarruimteResult, SavedJaarruimte, ReserveringsruimteRij, PensioenType } from 'rekenkern/types/index'
 import {
-  calculateJaarruimte, getAvailableYears, isPreWtp,
+  calculateJaarruimte, getAvailableYears, gebruiktFor, isPreWtp,
   berekenJaarruimteEenvoudig, getOudsteParameterJaar, getFormuleTekst,
   controleerJaarruimteInvoer, terugkijktermijn, oudsteReserveringsjaar, aowFaseInJaar,
 } from 'rekenkern/utils/jaarruimte'
@@ -13,7 +13,7 @@ import { parseBedrag, formatBedrag } from 'rekenkern/utils/bedrag'
 // type="number"-velden met parseFloat: "65.000" werd 65 en de jaarruimte € 0
 // (review 28 september 2026).
 import { NumberInput } from '../PensionPlanner/InputPanel'
-import { JAARRUIMTE_PARAMS } from 'rekenkern/config/fiscaleParameters'
+import { EERSTE_AFTREKJAAR_PREMIE, JAARRUIMTE_PARAMS } from 'rekenkern/config/fiscaleParameters'
 
 const STORAGE_KEY = 'jaarruimte_berekeningen'
 
@@ -432,36 +432,36 @@ function ReserveringsruimteBerekenen({ onChange, baseYear }: ReserveringProps) {
                   </div>
                   <p className="text-xs text-body mt-0.5">
                     Bron: jaaropgave of aangifte {k.jaar - 1}
-                    {k.jaar <= 2022 && '. Ondernemer? Neem je winst vóór de toevoeging aan de oudedagsreserve.'}
+                    {' Ondernemer? Gebruik je winst vóór ondernemersaftrek en vóór wijzigingen in de oudedagsreserve.'}
                   </p>
                 </div>
 
-                {/* Oudedagsreserve, alleen tot en met 2022 (art. 3.127 lid 4 onderdeel b, oude tekst) */}
-                {k.jaar <= 2022 && (
+                {gebruiktFor(k.jaar) && (
                   <div>
-                    <label className="label text-xs">Toevoeging oudedagsreserve {k.jaar - 1} (ondernemers)</label>
+                    <label className="label text-xs">Netto toevoeging oudedagsreserve {k.jaar - 1} (ondernemers)</label>
                     <div className="relative flex items-center">
                       <span className="absolute left-3 text-body text-sm">€</span>
                       <input type="text" inputMode="decimal" value={k.forToevoeging} placeholder="0"
                         onChange={e => update(i, { forToevoeging: e.target.value })}
                         className="input-field pl-7 text-sm" />
                     </div>
-                    <p className="text-xs text-body mt-0.5">Wat de toevoeging boven de afneming uitkwam. Gaat van de jaarruimte af.</p>
+                    <p className="text-xs text-body mt-0.5">Vul de toevoeging in min de afname volgens artikel 3.70 lid 1b (oud). Trek een omzetting in een lijfrente hier niet af. Geen positieve toevoeging? Vul 0 in. Voor 2023 kan dit alleen bij een gebroken boekjaar.</p>
                   </div>
                 )}
 
                 {/* Pensioentype */}
                 <div>
                   <label className="label text-xs">Pensioenregeling in {k.jaar - 1}</label>
+              <p className="text-xs text-body mt-1">Kijk op je UPO bij ‘Factor A’ of ‘Jaarruimte’. Heb je beide bedragen of een nettopensioen? Deze berekening is daarvoor niet geschikt.</p>
                   <div className="flex gap-1">
-                    {(['geen', 'db', 'wtp'] as PensioenType[]).map(pt => (
+                    {(['geen', 'db', 'wtp'] as PensioenType[]).filter(pt => pt !== 'wtp' || k.jaar >= EERSTE_AFTREKJAAR_PREMIE).map(pt => (
                       <button key={pt} onClick={() => update(i, { pensioenType: pt })}
                         className={`flex-1 py-1.5 text-xs font-medium rounded-[3px] border transition-colors ${
                           k.pensioenType === pt
                             ? 'bg-ink text-warmwhite border-ink'
                             : 'bg-field text-body border-line hover:border-ink'
                         }`}>
-                        {pt === 'geen' ? 'Geen' : pt === 'db' ? 'DB' : 'Wtp'}
+                        {pt === 'geen' ? 'Geen' : pt === 'db' ? 'Factor A' : 'Premie volgens UPO'}
                       </button>
                     ))}
                   </div>
@@ -480,10 +480,10 @@ function ReserveringsruimteBerekenen({ onChange, baseYear }: ReserveringProps) {
                   </div>
                 )}
 
-                {/* Totale pensioenpremie (alleen bij Wtp), zie het hoofdveld verderop. */}
+                {/* Premie voor de jaarruimte volgens je UPO (alleen bij Wtp), zie het hoofdveld verderop. */}
                 {k.pensioenType === 'wtp' && (
                   <div>
-                    <label className="label text-xs">Totale pensioenpremie {k.jaar - 1}</label>
+                    <label className="label text-xs">Premie voor de jaarruimte volgens je UPO {k.jaar - 1}</label>
                     <div className="relative flex items-center">
                       <span className="absolute left-3 text-body text-sm">€</span>
                       <input type="text" inputMode="decimal" value={k.pensioenpremie} placeholder="0"
@@ -626,6 +626,7 @@ export function JaarruimteTab() {
   // de min/max op het jaarveld niet werden afgedwongen: een getypt jaartal buiten
   // de tabel maakte het hele tabblad wit (audit 7 september 2026, bevinding 17).
   const controle = controleerJaarruimteInvoer(inputs)
+  if (inputs.year < EERSTE_AFTREKJAAR_PREMIE && inputs.pensioenType === 'wtp') controle.errors.push('Controleer je opgeslagen berekening. Kies voor dit jaar Factor A of Geen.')
   const result: JaarruimteResult | null = controle.errors.length === 0
     ? calculateJaarruimte(inputs)
     : null
@@ -695,7 +696,7 @@ export function JaarruimteTab() {
             <label className="label">Belastingjaar</label>
             <select
               value={inputs.year}
-              onChange={e => set('year', parseInt(e.target.value))}
+              onChange={e => setInputs({ ...inputs, year: Number(e.target.value), forVermindering: 0, pensioenType: 'geen' })}
               className="input-field"
             >
               {getAvailableYears().map(y => (
@@ -762,21 +763,16 @@ export function JaarruimteTab() {
             <NumberInput prefix="€" value={inputs.income} onChange={v => set('income', v)} min={0} max={100_000_000} />
             <p className="text-xs text-body mt-1">
               Bron: jaaropgave werkgever {inputs.year - 1} of aangifte inkomstenbelasting {inputs.year - 1} (box 1, loon)
-              {isPreWtp(inputs.year) && '. Ondernemer? Neem je winst vóór de toevoeging aan de oudedagsreserve.'}
+              {' Ondernemer? Gebruik je winst vóór ondernemersaftrek en vóór wijzigingen in de oudedagsreserve.'}
             </p>
           </div>
 
-          {/* Oudedagsreserve: tot en met 2022 ging de netto toevoeging van het jaar
-              ervoor van de jaarruimte af (art. 3.127 lid 4 onderdeel b, oude tekst).
-              Vanaf 2023 niet meer (review 28 september 2026). */}
-          {isPreWtp(inputs.year) && (
+          {gebruiktFor(inputs.year) && (
             <div>
-              <label className="label">Toevoeging oudedagsreserve {inputs.year - 1} (ondernemers)</label>
+              <label className="label">Netto toevoeging oudedagsreserve {inputs.year - 1} (ondernemers)</label>
               <NumberInput prefix="€" value={inputs.forVermindering ?? 0} onChange={v => set('forVermindering', v)} min={0} max={100_000_000} />
               <p className="text-xs text-body mt-1">
-                Het bedrag waarmee de toevoeging aan je oudedagsreserve in {inputs.year - 1} de
-                afneming overtrof. Dat gaat van je jaarruimte af. Geen ondernemer, of geen
-                oudedagsreserve? Laat dit op € 0 staan.
+                Vul de toevoeging in min de afname volgens artikel 3.70 lid 1b (oud). Trek een omzetting in een lijfrente hier niet af. Geen positieve toevoeging? Vul 0 in. Voor 2023 kan dit alleen bij een gebroken boekjaar.
               </p>
             </div>
           )}
@@ -784,12 +780,13 @@ export function JaarruimteTab() {
           {/* Pensioentype — bepaalt welk veld zichtbaar is */}
           <div>
             <label className="label">Pensioenregeling in {inputs.year - 1}</label>
+              <p className="text-xs text-body mt-1">Kijk op je UPO bij ‘Factor A’ of ‘Jaarruimte’. Heb je beide bedragen of een nettopensioen? Deze berekening is daarvoor niet geschikt.</p>
             <div className="grid grid-cols-3 gap-1.5">
               {([
                 { value: 'geen', label: 'Geen' },
-                { value: 'db',   label: 'DB-pensioen' },
-                { value: 'wtp',  label: 'Wtp-pensioen' },
-              ] as { value: PensioenType; label: string }[]).map(opt => (
+                { value: 'db',   label: 'Factor A' },
+                { value: 'wtp',  label: 'Premie volgens UPO' },
+              ] as { value: PensioenType; label: string }[]).filter(opt => opt.value !== 'wtp' || inputs.year >= EERSTE_AFTREKJAAR_PREMIE).map(opt => (
                 <button
                   key={opt.value}
                   onClick={() => set('pensioenType', opt.value)}
@@ -807,19 +804,18 @@ export function JaarruimteTab() {
                 dat er niets van de jaarruimte af gaat (audit-bevinding 20). */}
             {inputs.pensioenType === 'geen' && (
               <p className="text-xs text-body mt-1.5">
-                Geen pensioenopbouw om van je jaarruimte af te trekken. Je jaarruimte is dan het
-                volle percentage van je premiegrondslag.
+                Je trekt geen pensioenopbouw af.
               </p>
             )}
             {inputs.pensioenType === 'db' && (
               <p className="text-xs text-body mt-1.5">
-                Traditioneel pensioen (eindloon / middelloon / CDC).
+                Gebruik de factor A van het opbouwjaar.
                 {' '}Formule: {getFormuleTekst(inputs.year, 'db')}.
               </p>
             )}
             {inputs.pensioenType === 'wtp' && (
               <p className="text-xs text-body mt-1.5">
-                Wtp beschikbare-premieregeling. Formule: {getFormuleTekst(inputs.year, 'wtp')}.
+                Formule: {getFormuleTekst(inputs.year, 'wtp')}.
               </p>
             )}
           </div>
@@ -835,14 +831,10 @@ export function JaarruimteTab() {
             </div>
           )}
 
-          {/* Totale pensioenpremie — alleen zichtbaar bij Wtp.
-              Vroeg tot september 2026 alleen naar het werkgeversdeel. Dat is te
-              weinig: het bedrag dat de jaarruimte vermindert is de totale inleg in
-              de regeling, dus inclusief eigen bijdrage (audit-bevinding 18). Wie
-              alleen het werkgeversdeel invulde kreeg een te hoge jaarruimte. */}
+
           {inputs.pensioenType === 'wtp' && (
             <div>
-              <label className="label">Totale pensioenpremie over {inputs.year - 1}</label>
+              <label className="label">Premie voor de jaarruimte volgens je UPO over {inputs.year - 1}</label>
               <div className="relative flex items-center">
                 <span className="absolute left-3 text-body text-sm">€</span>
                 <input
@@ -865,15 +857,7 @@ export function JaarruimteTab() {
                 />
               </div>
               <p className="text-xs text-body mt-1 leading-relaxed">
-                <strong className="font-medium text-ink">Werkgeversdeel én je eigen bijdrage samen.</strong>{' '}
-                Alleen het werkgeversdeel invullen geeft een te hoge jaarruimte, en dus een
-                aftrek die je niet mag nemen.
-              </p>
-              <p className="text-xs text-body mt-1 leading-relaxed">
-                Bron: je UPO of jaaroverzicht van de pensioenuitvoerder over {inputs.year - 1}. Staat je
-                eigen bijdrage daar niet op, kijk dan op je jaaropgave of salarisstrook van december.
-                Let op het opbouwjaar en niet op het jaar waarin het UPO is verstuurd: dat kan
-                verschillen.
+                Gebruik het bedrag onder ‘Jaarruimte’ over {inputs.year - 1}. De totale premie op je loonstrook kan hiervan afwijken.
               </p>
             </div>
           )}
@@ -1013,7 +997,8 @@ export function JaarruimteTab() {
           )}
 
           <p className="text-xs text-body leading-relaxed">
-            Het belastingvoordeel is een schatting: belasting zonder aftrek min belasting met aftrek,
+            {gebruiktFor(inputs.year) && !!inputs.forVermindering && <>De netto toevoeging aan de oudedagsreserve verlaagt de uitkomst van de formule met {eur(inputs.forVermindering)}, tot minimaal nul.{' '}</>}
+                  Het belastingvoordeel is een schatting: belasting zonder aftrek min belasting met aftrek,
             met de schijven en heffingskortingen van {inputs.year} en een verwacht inkomen van{' '}
             {eur(inputs.aftrekjaarInkomen ?? inputs.income)} in het aftrekjaar.{' '}
             {(() => {

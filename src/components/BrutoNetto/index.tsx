@@ -186,11 +186,11 @@ export function BrutoNettoCalculator() {
                 <h3 className="font-medium text-ink mb-2">2. Heffingskortingen</h3>
                 <div className="space-y-1.5 text-xs">
                   <div className="flex justify-between">
-                    <span>Algemene heffingskorting</span>
+                    <span>Berekende algemene heffingskorting</span>
                     <span>{eur(r.ahk, 2)}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span>Arbeidskorting</span>
+                    <span>Berekende arbeidskorting</span>
                     <span>{eur(r.ak, 2)}</span>
                   </div>
                   <div className="flex justify-between font-medium border-t border-line pt-1.5">
